@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  cloudflare-dns-backup:
+    build: .
+    container_name: cloudflare-dns-backup
+    restart: unless-stopped
+    environment:
+      # Required: Your Cloudflare API token
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+
+      # Optional: Backup schedule in cron format
+      # Default: "0 2 * * *" (Daily at 2 AM)
+      - BACKUP_SCHEDULE=${BACKUP_SCHEDULE:-0 2 * * *}
+
+      # Optional: Zones to backup (comma-separated or "all")
+      # Default: "all"
+      - BACKUP_ZONES=${BACKUP_ZONES:-all}
+
+      # Optional: Backup path inside container
+      # Default: "/backups"
+      - BACKUP_PATH=${BACKUP_PATH:-/backups}
+
+    volumes:
+      # Mount local backup directory
+      # Change "./backups" to your preferred backup location
+      - ./backups:/backups
+
+    # Uncomment to run backup once and exit
+    # command: python -m src.main --once
