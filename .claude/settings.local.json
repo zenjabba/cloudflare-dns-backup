@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__context7__resolve-library-id",
+      "WebSearch",
+      "mcp__context7__get-library-docs",
+      "WebFetch(domain:developers.cloudflare.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
